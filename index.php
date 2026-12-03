@@ -4,6 +4,8 @@ declare(strict_types= 1);
 
 session_start();
 
+require_once('src/Core/ControllerInterface');
+
 require_once('src/View/partial/_head.php');
 require_once('src/View/partial/_header.php');
 
@@ -19,6 +21,8 @@ require_once 'src/Model/MovieModel.php';
 require_once 'src/Model/UserModel.php';
 
 require_once 'src/Service/OmdbService.php';
+
+
 
 $page = filter_input(INPUT_GET,'page');
 

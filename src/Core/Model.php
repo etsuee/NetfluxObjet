@@ -9,7 +9,7 @@ abstract class Model {
 
   public function __construct() {
 
-    $this->pdo = Database::getConnexion();
+    $this->pdo = Database::getConnection();
   }
 
   public function getAll(): array|false|null {

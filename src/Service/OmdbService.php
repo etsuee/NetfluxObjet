@@ -6,7 +6,8 @@ class OmdbService {
 
   public function __construct() {
 
-    $this->apikey = "b90c39f8";
+    $config = require 'config/omdb.php';
+    $this->apikey = $config['apiKey'];
   }
 
   public function search(string $title): array {
@@ -56,7 +57,7 @@ class OmdbService {
       'summary' => $data['Plot'],
       'year' => (int) $data['Year'],
       'time' => $minutes > 0 ? $minutes : null,
-      'genre' => explode(',', $data['Genre']),
+      'genres' => explode(',', $data['Genre']),
       'picture' => $data['Poster'] !== 'N/A' ? $data['Poster'] : null,
     ];
   }

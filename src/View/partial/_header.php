@@ -20,7 +20,7 @@
 
         <li class="nav-item">
           <?php if (!empty($_SESSION['user']['is_admin'])) { ?>
-            <a class="nav-link" href="category.php">Catégories</a>
+            <a class="nav-link" href="index.php?page=movie&action=moviecategory">Catégories</a>
           <?php } ?>
         </li>
 

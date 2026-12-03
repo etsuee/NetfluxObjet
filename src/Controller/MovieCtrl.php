@@ -2,7 +2,7 @@
 declare(strict_types= 1);
 
 
-class MovieCtrl {
+class MovieCtrl implements ControllerInterface {
 
   private array $omdbGenres = [
     'Action'      => 'Action',
@@ -21,6 +21,8 @@ class MovieCtrl {
   private string|null $msgSuccess = null;
   private MovieModel $movieModel;
   private array $movies = [];
+
+  private array $movie = [];
 
   private string $search = "";
 
@@ -41,7 +43,7 @@ class MovieCtrl {
 
     if (!isset($_SESSION['user'])) {
 
-      header('Location: indes.php?page=user&action=signin');
+      header('Location: index.php?page=user&action=signin');
       exit();
     }
 
@@ -52,8 +54,40 @@ class MovieCtrl {
       $this->listMovies();
 
     } elseif ($action === 'addMovie') {
+
       $this->showAddMovie();
+
+    } elseif ($action === 'moviedetails') {
+
+      $this->showMovieDetails();
     }
+  }
+
+  private function showMovieDetails(): void {
+
+    $id = filter_input(INPUT_GET,'id', FILTER_VALIDATE_INT);
+
+    if ($id === false) {
+
+      $this->msgError = "Identifiant invalide";
+    }
+    
+    $movie = $this->movieModel->getMovieById($id);
+
+    if ($movie === null)  {
+
+      $this->msgError = "Erreur lors du chargement du film";
+
+    } elseif ($movie === false) {  
+
+      $this->msgError = "Film introuvable";
+      
+    } else {
+
+      $this->movie = $movie;
+    }
+
+    require 'src/View/details.php';
   }
 
   private function showAddMovie(): void {
@@ -88,7 +122,6 @@ class MovieCtrl {
   private function addMovieFromOmdb(string $imdbId): void {  
 
     $movie = $this->omdbService->getMovie($imdbId);
-    var_dump($movie);
 
     if ($movie === null) {
 
@@ -96,7 +129,23 @@ class MovieCtrl {
       return;
     }
 
-    $this->findCategory($movie['genres']);
+    $category = $this->findCategory($movie['genres']);
+
+    $added = $this->movieModel->addMovie(
+      $movie['title'], 
+      $movie['summary'], 
+      $movie['year'], 
+      $movie['time'], 
+      $movie['picture'], 
+      $movie['category_id'] ?? null);
+
+      if ($added) {
+        $this->msgSuccess = "Film " . $movie['title'] . " ajouté" . ($category ? " dans la catégorie ". $category['category_name'] : " , sans categorie " );
+        
+      } else {
+
+        $this->msgError = "Le film " . $movie['title'] . " n'a pas pu être enregistré";
+      }
   }
 
   private function findCategory(array $genres): array|null {
@@ -107,7 +156,7 @@ class MovieCtrl {
 
       foreach ($this->categories as $category) {
 
-        if ($category['categoryName'] === $categoryName) {
+        if ($category['category_name'] === $categoryName) {
 
           return $category;
         }

@@ -5,13 +5,15 @@ class Database {
 
   private static PDO|null $pdo = null;
 
-  public static function getConnexion(): PDO {
+  public static function getConnection(): PDO {
 
     if (self::$pdo === null) {
 
+      $config = self::loadConfig();
+
       try {
 
-        self::$pdo = new PDO('mysql:host=localhost; dbname=netflux', 'root', '',
+        self::$pdo = new PDO('mysql:host=' . $config['host'] . ';dbname=' . $config['dbname'],  $config['user'], $config['password'],
         [
 
           PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -20,12 +22,22 @@ class Database {
 
       } catch (Exception $e) {
 
-        die('Echec connecion BD D ' . $e->getMessage());
-
+        die('Echec connecion BDD ' . $e->getMessage());
       }
-
     }
 
     return self::$pdo;
+  }
+
+  private static function loadConfig(): array {
+
+    $configFile = __DIR__ . '/../../config/database.php';
+
+    if (!is_file($configFile)) {
+
+      die('configuration manquante : copiez config/database.exemple.php en ' . 'config/database.php et renseignez vos identifiants');
+    }
+
+    return require $configFile;
   }
 }

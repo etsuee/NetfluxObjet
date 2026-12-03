@@ -1,0 +1,411 @@
+/* ==========================================================================
+   NetfluxObjet : feuille de style
+   À charger APRÈS Bootstrap, dans src/View/partial/_head.php
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables (une seule source pour les couleurs et les mesures)
+   -------------------------------------------------------------------------- */
+:root {
+  --color-bg: #141414;
+  --color-surface: #1f1f1f;
+  --color-surface-hover: #2a2a2a;
+  --color-border: #333;
+  --color-text: #f1f1f1;
+  --color-text-muted: #a3a3a3;
+  --color-accent: #e50914;
+  --color-accent-hover: #f6121d;
+
+  --radius: 10px;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --transition: 0.2s ease;
+  --container-max: 1200px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    Arial,
+    sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main,
+.container {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 1.5rem 0 1.25rem;
+}
+
+a {
+  color: var(--color-accent);
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Barre de navigation (surcharge de la navbar Bootstrap)
+   -------------------------------------------------------------------------- */
+.navbar {
+  background-color: #000 !important;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 1.25rem;
+}
+
+.navbar-brand {
+  color: var(--color-accent) !important;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.navbar .nav-link,
+.navbar-text {
+  color: var(--color-text-muted) !important;
+  transition: color var(--transition);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--color-text) !important;
+}
+
+.navbar-toggler {
+  border-color: var(--color-border);
+}
+
+.dropdown-menu {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.dropdown-item {
+  color: var(--color-text);
+}
+
+.dropdown-item:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   4. Boutons
+   -------------------------------------------------------------------------- */
+.btn {
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  transition:
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-primary:focus,
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(229, 9, 20, 0.35);
+}
+
+.btn-outline-light,
+.btn-secondary {
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Messages (partial _alert)
+   -------------------------------------------------------------------------- */
+.alert {
+  border: 0;
+  border-left: 4px solid;
+  border-radius: 0;
+  margin-bottom: 1.25rem;
+}
+
+.alert-success {
+  background-color: #12301d;
+  border-left-color: #2ecc71;
+  color: #b9f0cd;
+}
+
+.alert-danger {
+  background-color: #3a1517;
+  border-left-color: var(--color-accent);
+  color: #ffc9cc;
+}
+
+.alert-info,
+.alert-warning {
+  background-color: var(--color-surface);
+  border-left-color: #f1c40f;
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   6. Liste des films : grille de cartes
+   Utilisation : <div class="movie-grid"> ... <div class="card movie-card"> ...
+   -------------------------------------------------------------------------- */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 15px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.card:hover {
+  background-color: var(--color-surface-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.movie-card .card-img-top,
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.movie-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.1rem;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Synopsis tronqué à 4 lignes pour garder des cartes homogènes */
+.card-text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Le bouton reste toujours en bas de la carte */
+.movie-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   7. Page de détail
+   Utilisation : <article class="movie-details"> avec une image et un bloc info
+   -------------------------------------------------------------------------- */
+.movie-details {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 2rem;
+  max-width: 960px;
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+}
+
+.movie-details .movie-poster {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.movie-details h1 {
+  margin-top: 0;
+}
+
+.movie-meta {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.movie-meta span + span::before {
+  content: "•";
+  margin: 0 0.5rem;
+}
+
+.movie-summary {
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Étiquettes de genres : <span class="badge-genre">Action</span> */
+.badge-genre {
+  display: inline-block;
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  margin: 0 0.35rem 0.35rem 0;
+  padding: 0.2rem 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Formulaires (connexion, inscription, ajout)
+   -------------------------------------------------------------------------- */
+.form-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 2.5rem auto;
+  max-width: 440px;
+  padding: 2rem;
+}
+
+label {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-control,
+.custom-select,
+.form-select {
+  background-color: #2b2b2b;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+}
+
+.form-control:focus,
+.custom-select:focus,
+.form-select:focus {
+  background-color: #2f2f2f;
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.form-control::placeholder {
+  color: #777;
+}
+
+/* --------------------------------------------------------------------------
+   9. Pied de page
+   -------------------------------------------------------------------------- */
+footer {
+  background-color: #000;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: auto;
+  padding: 1.25rem 0;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .movie-details {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-details .movie-poster {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Accessibilité : respecter la préférence « moins d'animations »
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

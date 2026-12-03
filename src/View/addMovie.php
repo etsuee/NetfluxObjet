@@ -13,9 +13,9 @@ require_once('src/View/partial/_alert.php');
     <input type="hidden" name="page" value="movie">
 
     <div class="input-group">
-      <input type="text" name="search" class="form-control" value="<?= htmlspecialchars($this->search) ?>" placeholder="Titre du film">
+      <input type="text" name="search" class="form-control mb-4" value="<?= htmlspecialchars($this->search) ?>" placeholder="Titre du film">
       <span class="input-group-btn">
-        <button class="btn btn-primary" type="submit">Rechercher</button>
+        <button class="btn btn-primary ml-2" type="submit">Rechercher</button>
       </span> 
     </div>
   </form>
